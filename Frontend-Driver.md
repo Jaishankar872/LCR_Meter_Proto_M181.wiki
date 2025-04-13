@@ -1,0 +1,54 @@
+# Pin Functionality
+### VI Pin
+*  LOW - Voltage Measurement Mode
+* HIGH - Current Measurement Mode
+### GS Pin
+*  LOW - Discharge bus 
+* HIGH - Measuring Mode
+### VI Pin
+| Function | VI   |
+|----------|------|
+| Volt     | LOW  |
+| Current  | HIGH |
+
+### AFC Pin
+* INPUT Pin - As per the testing JYETech FW.
+* This NOT is a output pin with neither LOW nor HIGH.
+
+# Interrupt Scheme
+## Timer Interrupt
+### Timer 1
+  Generator Sine Wave via digital pin PB0 to PB7.
+  Timer Specs 
+   - Prescaler: 2
+   - Interval: $\frac{1}{frequency}* \frac{1}{100}$
+### Timer 2
+  VI Measurement toggle switch.
+  Timer Specs 
+   - Prescaler: 72000
+   - Interval: 250ms
+### Timer 3
+  To trigger ADC start measurement via TGRO in ADC. 
+  Timer Specs 
+   - Prescaler: 8
+   - Interval: $\frac{1}{sampling\ frequency}$
+## ADC
+### Sampling Time Control
+ To store the ADC measured data respective variable array.
+  Controlled via Timer 3 Interrupt.
+### ADC DMA Overflow
+
+
+# Signal Processing Method
+
+RAW ADC signal processing
+ 1. Copy & check any mistake in captured ADC data & Return error.
+ 2. Calculate Amplitude of signal, remove offset.
+ 3. 
+ 4. 
+ 5. 
+----
+
+# PlatformIO community Implementation reference
+1. ADC timer Implentation [link](https://community.platformio.org/t/in-stm32f103-how-to-create-two-timer-interrupt-running-without-disturb-each-other/43870/2)
+2. Display with non standard I2C pin [link](https://community.platformio.org/t/ssd1306-display-is-not-working-on-bluepill-board-stm32f103/43752/10)
