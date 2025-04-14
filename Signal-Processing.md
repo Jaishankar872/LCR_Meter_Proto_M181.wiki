@@ -1,1 +1,1 @@
-![image](img/DSP_concept1.png)
+<img src="img/DSP_concept1.png" alt="image" style="width:300px;height:auto;">
