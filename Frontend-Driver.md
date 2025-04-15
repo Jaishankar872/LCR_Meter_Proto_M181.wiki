@@ -1,54 +1,62 @@
 # Pin Functionality
-### VI Pin
-*  LOW - Voltage Measurement Mode
-* HIGH - Current Measurement Mode
-### GS Pin
-*  LOW - Discharge bus 
-* HIGH - Measuring Mode
-### VI Pin
-| Function | VI   |
+### VI - PA7 Pin
+| Measure  | VI   |
 |----------|------|
 | Volt     | LOW  |
 | Current  | HIGH |
+### GS - PA6 Pin
+*  LOW - <TBA> 
+* HIGH - Gain is unity
+### ADC - PA0, PA1 Pin
+* PA0 - Voltage, Current measurement
+* PA1 - Automatic Factor Correction(AFC)
+### DAC 
+* PB0 to PB7 --> R-2R Ladder  
+### User Button
+* PB13 - Hold 
+* PB14 - S/P Serial/ Parallel
+* PB15 - RCL Mode
+### I2C Display
+* PA4 - SCL
+* PA3 - SDA
+***
+# Signal Generator (DAC)
+- Eight(PB0-PB7) digital pin
+- With 8-bit resolution has 256 steps
+- sine wave data circular buffer applied via interrupt 
+### Timer Interrupt - Timer 1
+  - Generator Sine Wave via digital pin PB0 to PB7.
+  - Timer Specs 
+    - Prescaler: 2
+    - Interval: $\frac{1}{frequency}* \frac{1}{100}$
 
-### AFC Pin
-* INPUT Pin - As per the testing JYETech FW.
-* This NOT is a output pin with neither LOW nor HIGH.
-
-# Interrupt Scheme
-## Timer Interrupt
-### Timer 1
-  Generator Sine Wave via digital pin PB0 to PB7.
-  Timer Specs 
-   - Prescaler: 2
-   - Interval: $\frac{1}{frequency}* \frac{1}{100}$
+# Voltage & Current measure
+## Measurement Mode
+* Four possible mode with VI & GS pin
+* To get proper measurement, set mode & measure with some time gap
+* Totally 8 mode, cyclic via Timer 2 interrupt with below parameter
 ### Timer 2
-  VI Measurement toggle switch.
-  Timer Specs 
-   - Prescaler: 72000
-   - Interval: 250ms
+  - VI Measurement toggle switch.
+  - Timer Specs 
+    - Prescaler: 72000
+    - Interval: 250ms
+> **Community support** - ADC timer Implementation [link](https://community.platformio.org/t/in-stm32f103-how-to-create-two-timer-interrupt-running-without-disturb-each-other/43870/2)
+> Special Thanks to [Maximilian Gerhardt](https://github.com/maxgerhardt)
+
+## ADC Configuration
+* Dual Mode for PA0(ADC0) & PA1(ADC1)
+* Each sample capture is controlled by Timer 3 via TRGO.
+* Direct Memory Access(DMA) for ADC to offload the CPU load.
+* DMA overflow interrupt to capture and transfer the ADC sample data to particular array.
 ### Timer 3
-  To trigger ADC start measurement via TGRO in ADC. 
-  Timer Specs 
-   - Prescaler: 8
-   - Interval: $\frac{1}{sampling\ frequency}$
-## ADC
-### Sampling Time Control
- To store the ADC measured data respective variable array.
-  Controlled via Timer 3 Interrupt.
-### ADC DMA Overflow
+  - To trigger ADC start measurement via TGRO in ADC. 
+  - Timer Specs 
+    - Prescaler: 8
+    - Interval: $\frac{1}{sampling\ frequency}$
 
+# Display
+* PA3 & PA4 doesn't support in HW, so software(bit-banging) i2c interface is created my modifying the [tobajer/i2cbitbang library](https://github.com/tobajer/i2cbitbang)
+* To control display on top of STM32 HAL, used the modified library name [4ilo/ssd1306-stm32HAL](https://github.com/4ilo/ssd1306-stm32HAL) which is fork from [afiskon/stm32-ssd1306](https://github.com/afiskon/stm32-ssd1306) library.
 
-# Signal Processing Method
-
-RAW ADC signal processing
- 1. Copy & check any mistake in captured ADC data & Return error.
- 2. Calculate Amplitude of signal, remove offset.
- 3. 
- 4. 
- 5. 
-----
-
-# PlatformIO community Implementation reference
-1. ADC timer Implentation [link](https://community.platformio.org/t/in-stm32f103-how-to-create-two-timer-interrupt-running-without-disturb-each-other/43870/2)
-2. Display with non standard I2C pin [link](https://community.platformio.org/t/ssd1306-display-is-not-working-on-bluepill-board-stm32f103/43752/10)
+> **Community support** - Display with non standard I2C pin [link](https://community.platformio.org/t/ssd1306-display-is-not-working-on-bluepill-board-stm32f103/43752/10)
+> Special Thanks to [Maximilian Gerhardt](https://github.com/maxgerhardt)
