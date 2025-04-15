@@ -1,4 +1,16 @@
-# Pin Functionality
+# Signal Generator (DAC) 
+- PB0 to PB7 --> R-2R Ladder  
+- Eight(PB0-PB7) digital pin
+- With 8-bit resolution has 256 steps
+- sine wave data circular buffer applied via interrupt 
+### Timer 1
+  - Generator Sine Wave via digital pin PB0 to PB7.
+  - Timer Specs 
+    - Prescaler: 2
+    - Interval: $\frac{1}{frequency}* \frac{1}{100}$
+
+# Voltage & Current measure
+## Pin Description
 ### VI - PA7 Pin
 | Measure  | VI   |
 |----------|------|
@@ -10,27 +22,7 @@
 ### ADC - PA0, PA1 Pin
 * PA0 - Voltage, Current measurement
 * PA1 - Automatic Factor Correction(AFC)
-### DAC 
-* PB0 to PB7 --> R-2R Ladder  
-### User Button
-* PB13 - Hold 
-* PB14 - S/P Serial/ Parallel
-* PB15 - RCL Mode
-### I2C Display
-* PA4 - SCL
-* PA3 - SDA
-***
-# Signal Generator (DAC)
-- Eight(PB0-PB7) digital pin
-- With 8-bit resolution has 256 steps
-- sine wave data circular buffer applied via interrupt 
-### Timer Interrupt - Timer 1
-  - Generator Sine Wave via digital pin PB0 to PB7.
-  - Timer Specs 
-    - Prescaler: 2
-    - Interval: $\frac{1}{frequency}* \frac{1}{100}$
 
-# Voltage & Current measure
 ## Measurement Mode
 * Four possible mode with VI & GS pin
 * To get proper measurement, set mode & measure with some time gap
@@ -40,7 +32,7 @@
   - Timer Specs 
     - Prescaler: 72000
     - Interval: 250ms
-> **Community support** - ADC timer Implementation [link](https://community.platformio.org/t/in-stm32f103-how-to-create-two-timer-interrupt-running-without-disturb-each-other/43870/2)
+> **Community support** - ADC timer Implementation [link](https://community.platformio.org/t/in-stm32f103-how-to-create-two-timer-interrupt-running-without-disturb-each-other/43870/2)\
 > Special Thanks to [Maximilian Gerhardt](https://github.com/maxgerhardt)
 
 ## ADC Configuration
@@ -55,8 +47,18 @@
     - Interval: $\frac{1}{sampling\ frequency}$
 
 # Display
+## Pin Description
+* PA4 - SCL
+* PA3 - SDA
+## Implementation
 * PA3 & PA4 doesn't support in I2C native of this MCU, so software(bit-banging) i2c interface is created my modifying the [tobajer/i2cbitbang library](https://github.com/tobajer/i2cbitbang)
 * To control display on top of STM32 HAL, used the modified library name [4ilo/ssd1306-stm32HAL](https://github.com/4ilo/ssd1306-stm32HAL) which is fork from [afiskon/stm32-ssd1306](https://github.com/afiskon/stm32-ssd1306) library.
 
-> **Community support** - Display with non standard I2C pin [link](https://community.platformio.org/t/ssd1306-display-is-not-working-on-bluepill-board-stm32f103/43752/10)
+> **Community support** - Display with non standard I2C pin [link](https://community.platformio.org/t/ssd1306-display-is-not-working-on-bluepill-board-stm32f103/43752/10)\
 > Special Thanks to [Maximilian Gerhardt](https://github.com/maxgerhardt)
+
+# Miscellaneous Section
+### User Button
+* PB13 - Hold 
+* PB14 - S/P Serial/ Parallel
+* PB15 - RCL Mode
