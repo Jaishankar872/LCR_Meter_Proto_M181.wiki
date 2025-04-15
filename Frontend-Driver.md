@@ -55,7 +55,7 @@
     - Interval: $\frac{1}{sampling\ frequency}$
 
 # Display
-* PA3 & PA4 doesn't support in HW, so software(bit-banging) i2c interface is created my modifying the [tobajer/i2cbitbang library](https://github.com/tobajer/i2cbitbang)
+* PA3 & PA4 doesn't support in I2C native of this MCU, so software(bit-banging) i2c interface is created my modifying the [tobajer/i2cbitbang library](https://github.com/tobajer/i2cbitbang)
 * To control display on top of STM32 HAL, used the modified library name [4ilo/ssd1306-stm32HAL](https://github.com/4ilo/ssd1306-stm32HAL) which is fork from [afiskon/stm32-ssd1306](https://github.com/afiskon/stm32-ssd1306) library.
 
 > **Community support** - Display with non standard I2C pin [link](https://community.platformio.org/t/ssd1306-display-is-not-working-on-bluepill-board-stm32f103/43752/10)
