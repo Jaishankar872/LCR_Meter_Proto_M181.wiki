@@ -1,6 +1,6 @@
 # Software flow Diagram
 
-<img src="img/SW_concept1.png" alt="image" style="width:800px;height:auto;">
+<img src="img/SW_concept2.png" alt="image" style="width:800px;height:auto;">
 
 # Signal Generator (DAC) 
 - PB0 to PB7 --> R-2R Ladder  
