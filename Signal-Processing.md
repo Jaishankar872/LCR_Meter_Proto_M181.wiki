@@ -5,7 +5,7 @@
 RAW ADC signal processing
  1. Copy & check any mistake in captured ADC data & Return error.
  2. Calculate Amplitude of signal, remove offset.
- 3. 
- 4. 
- 5. 
+ 3. Calculate RMS Voltage, Current
+ 4. With modulation method, calculate the phase
+ 5. Now derive the complex impedance value
 ----
