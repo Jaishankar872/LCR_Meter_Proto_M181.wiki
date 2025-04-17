@@ -3,12 +3,13 @@
 - With formula Inductance(L), Capacitance (C) and Resistance(R) of DUT can be derived from this complex impedance.
 > Dissipation factor(D), Equivalent Series Resistance(ESR) also can calculated.
 
-<img src="img/HW_concept2.png" alt="image" style="width:280px;height:auto;">
+<img src="img/HW_concept4.png" alt="image" style="width:280px;height:auto;">
 
 ## Capability
   Manufacturer(JYETech) mentioned specification
 
-  <img src="img/HW_Specs1.png" alt="image" style="width:280px;height:auto;">\
+  <img src="img/HW_Specs1.png" alt="image" style="width:280px;height:auto;">
+
 >Image source [link](https://jyetech.com/m181-lcr-meter/)
 
 # Design files
@@ -39,7 +40,8 @@ The fundamental idea in this technique is to convert the current ($I_X$) through
 * Dedicate 2-wire to measure the voltage across DUT.
 * Here a switch used to toggle between voltage and current measurement.
 <img src="img/HW_concept3.png" alt="image" style="width:280px;height:auto;">
-<img src="img/HW_concept1.png" alt="image" style="width:240px;height:auto;">
+<img src="img/HW_concept1.png" alt="image" style="width:200px;height:auto;">
+
 >Image source [link](https://www.allaboutcircuits.com/textbook/direct-current/chpt-8/kelvin-resistance-measurement/)
 
 [**Open Point**] - Calibration need to preformed to compensate the probe error.
