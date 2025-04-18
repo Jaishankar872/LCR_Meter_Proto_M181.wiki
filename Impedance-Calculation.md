@@ -1,11 +1,11 @@
 # Basic Term
 ## Complex Impedance
 
-<img src="img/Imp_concept11.png" alt="image" style="width:200px;height:auto;">
+<img src="img/Imp_concept11.png" alt="image" style="width:100px;height:auto;">
 <br>
 <br>
 
-- Polar form: $\vec{Z} = Z \angle \theta$
+- Polar form: $\displaystyle\vec{Z} = Z \angle\theta$   
 - Cartesian form: $Z = R + jX$
   - $\vec{Z}$ → impedance vector in Polar Form
   - $Z$ → magnitude of the impedance
@@ -37,10 +37,10 @@
 - Measurement from the current $I$ flowing and the voltage $V$ across the target’s terminals.
 - LCR meters measure not only the ratio of current and voltage RMS values, but also the phase difference between current and voltage waveforms.
 
-$\vec{Z} = \frac{|V| \angle \theta_V}{|I| \angle \theta_I} = \frac{|V|}{|I|} \angle (\theta_V - \theta_I) = |Z| \angle \theta$
+$\vec{Z} = \displaystyle\frac{|V| \angle \theta_V}{|I| \angle \theta_I} = \frac{|V|}{|I|} \angle (\theta_V - \theta_I) = |Z| \angle\theta$
 
 ## Equivalent circuit mode
-![Equivalent Circuit](img/Imp_concept2.jpg)
+<img src="img/Imp_concept2.jpg" alt="image" style="width:250px;height:auto;">
 
 ## Open and short correction (Calibration)
 **Working on it, I will add soon...**
