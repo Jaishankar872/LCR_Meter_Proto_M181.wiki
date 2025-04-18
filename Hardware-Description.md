@@ -39,7 +39,8 @@ The fundamental idea in this technique is to convert the current ($I_X$) through
 ## Kelvin (4-wire) measurement
 * Dedicate 2-wire to measure the voltage across DUT.
 * Here a switch used to toggle between voltage and current measurement.
-<img src="img/HW_concept3.png" alt="image" style="width:280px;height:auto;">
+
+<img src="img/HW_concept31.png" alt="image" style="width:200px;height:auto;">\
 <img src="img/HW_concept1.png" alt="image" style="width:200px;height:auto;">
 
 >Image source [link](https://www.allaboutcircuits.com/textbook/direct-current/chpt-8/kelvin-resistance-measurement/)

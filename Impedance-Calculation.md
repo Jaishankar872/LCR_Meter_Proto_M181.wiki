@@ -1,58 +1,52 @@
-# RC Series Basic Circuit
-## Forward General Method
+# Basic Term
+## Complex Impedance
 
-General formula $V_T=I_T \cdot Z$ (or) $I_T=\frac{V_T}{Z}$
+<div style="background-color: white; padding: 10px; display: inline-block;">
+<img src="img/Imp_concept1.png" alt="image" style="width:200px;height:auto;">
+</div>
+<br>
+<br>
 
-- Polar form: $Z=Z \angle \theta$
-- Cartesian form: $Z= R + jX_c$
+- Polar form: $\vec{Z}=Z \angle \theta$
+- Cartesian form: $Z= R + jX$
+     <br>
+    - $\vec{Z}$ $\rightarrow$ impedance vector in Polar Form.
+    - Z $\rightarrow$ magnitude of the impedance
+    - $\theta$ $\rightarrow$ phase angle
+     <br>
+    - R $\rightarrow$ Resistance (Real part)
+    - X $\rightarrow$ Impedance (Imaginary part)
+### Polar $\rightarrow$ Cartesian form
+- Resistance, $R=|Z|.\cos \theta$
+- Reactance, $X=|Z|.\sin \theta$
+### Cartesian $\rightarrow$ Polar form 
+- $Z=\sqrt{R^2+X^2}$
+<br>
+- $\angle \theta = \tan^{-1}\left(\frac{X_c}{R}\right)$
 
-To find value:  
-$Z=\sqrt{R^2+X_c^2}$  
-Capacitive Impedance: $X_c=\frac{1}{2\pi fC}$  
-Phase shift: $\angle \theta = \tan^{-1}\left(\frac{X_c}{R}\right)$
+## Reactance
+- Capacitive Reactance, $X_C=\frac{1}{2\pi fC}$
+<br>
+- Inductive Reactance, $X_L=2\pi fL$  
 
-## Reverse Method to Find ESR and $X$ Value
-Input Value List: $V_T$, $\angle \theta$, $I_T$, $f$, $R$
-
-### Phase Shift Time to Degree
-$\angle \theta = 360^\circ \cdot t \cdot f$  
-or  
-$\angle \theta = 2 \pi \cdot t \cdot f$  
-where $t$ is the time period (measured).
-
----
-
-### Previous Calculation Method
-$Z = \frac{V_T}{I_T}$  
-$Z = R + jX_c$
-
-$R_c$ is the calculated value from the measurement:  
-$Z = \sqrt{R_c^2 + X_c^2}$  
-$Z^2 = R_c^2 + X_c^2 \quad \text{(Equation 1)}$  
-$\tan \theta = \frac{X_c}{R_c}$  
-$X_c = \tan \theta \cdot R_c \quad \text{(Equation 2)}$
-
-Applying Equation 2 in Equation 1:  
-$Z^2 = R_c^2 + (\tan \theta \cdot R_c)^2$  
-$Z^2 = R_c^2 \cdot (1 + \tan^2 \theta)$  
-$Z = R_c \cdot \sqrt{1 + \tan^2 \theta}$
-
-Solving for $R_c$:  
-$R_c = \frac{Z}{\sqrt{1 + \tan^2 \theta}}$
-
-Now solving for $X_c$:  
-$X_c = \sqrt{Z^2 - R_c^2}$
-
-Similarly, the equation can also be applied to calculate inductive reactance $X_L$.
+> Reference of [Complex Impedance from wikipedia](https://en.wikipedia.org/wiki/Electrical_impedance#Complex_impedance)
 
 ---
+# Typical equations for LCR meters
+>Reference links
+>1. [LCR meter basic measurement principles](https://www.hioki.com/in-en/learning/usage/lcr-meters_1.html) 
+>2. [Typical equations for LCR meters](https://www.hioki.com/in-en/learning/usage/lcr-meters_2.html) 
+- Measurement from the current I flowing and the voltage V across the target’s terminals.
+- LCR meters measure not only the ratio of current and voltage RMS values, but also the phase difference between current and voltage waveforms
 
-### Additional Calculations
-Capacitance:  
-$C = \frac{1}{2\pi f X_c}$
+$\vec Z = \frac{|V|\angle\theta_V}{|I|\angle\theta_I}=\frac {|V|}{|I|}\angle (\theta_V-\theta_I)= |Z|\angle\theta$
 
-Capacitor's ESR:  
-$\text{ESR} = R_c - R$
+## Equivalent circuit mode
+<div style="background-color: white; padding: 10px; display: inline-block;">
+<img src="img/Imp_concept2.jpg" alt="image" style="width:200px;height:auto;">
+</div>
+<br>
+<br>
 
-Dissipation Factor:  
-$D = \tan\left(\frac{\text{ESR}}{X_c}\right)$
+## Open and short correction (Calibration)
+**Working on it, I will add soon..................**
